@@ -1,0 +1,38 @@
+\chapter{Opis założeń projektu}
+
+\section{Cele projektowe}
+
+Głównym celem projektu było stworzenie lekkiej strony internetowej, która eliminuje potrzebę ręcznego obliczania zapotrzebowania kalorycznego oraz przeliczania wartości odżywczych dla produktów o niestandardowej wadze. W tym celu wdrożono algorytm, który oblicza całkowite dzienne zapotrzebowanie energetyczne (TDEE) na podstawie danych wprowadzonych przez użytkownika. Dodatkowo, zaprojektowano dynamiczny interfejs, który na bieżąco aktualizuje paski postępu dotyczące spożycia kalorii, białek, tłuszczów i węglowodanów.
+% ------------------------
+\section{Wykorzystane technologie}
+
+koncentruje się na realizacji interaktywnej warstwy użytkownika (Front-End) służącej do zarządzania dietą. Aplikacja została zorganizowana w formie przejrzystego interfejsu, który integruje zaawansowaną logikę obliczeniową. Zakres prac obejmuje:
+\begin{itemize}
+      \item Opracowanie struktury semantycznej w \textbf{HTML5} oraz przygotowanie formularzy przeznaczonych do wprowadzania danych przez użytkownika.
+      \item Implementację warstwy logicznej w \textbf{JavaScript}, odpowiedzialnej za przetwarzanie danych matematycznych i natychmiastową aktualizację intefejsu.
+      \item W projekcie wykorzystano również technologię \textbf{CSS3} w celu stworzenia podstawowego interfejsu graficznego.
+\end{itemize}
+
+
+\section{Grupa docelowa}
+Aplikacja jest skierowana do osób pragnących świadomie zarządzać swoim odżywianiem, w szczególności do:
+\begin{itemize}
+      \item Osób aktywnych fizycznie: Sportowców potrzebujących precyzyjnej kontroli podaży makroskładników w celu budowania masy mięśniowej lub redukcji tkanki tłuszczowej.
+      \item Początkujących entuzjastów zdrowego stylu życia: Osób szukających prostego, darmowego narzędzia, które bez zbędnej konfiguracji pozwoli zrozumieć wartość energetyczną spożywanych posiłków.
+\end{itemize}
+
+\section{Wymagania funkcjonalne}
+\begin{itemize}
+    \item \textbf{Obliczanie Zapotrzebowania (BMR/TDEE)} -- Formularz musi przyjmować dane takie jak wiek, płeć, waga, wzrost oraz poziom aktywności, a~następnie wyliczać dobowy limit kalorii.
+    \item \textbf{Dynamiczny Dziennik Posiłków} -- Możliwość dodawania produktów do listy dziennej z~natychmiastowym przeliczeniem ich wartości odżywczych na podstawie podanej gramatury.
+    \item \textbf{Monitorowanie Makroskładników} -- Wizualizacja spożycia białek, tłuszczów i~węglowodanów w~formie graficznych wskaźników postępu.
+\end{itemize}
+
+\section{Wymagania niefunkcjonalne}
+\begin{itemize}
+    \item \textbf{Szybkość i~Wydajność} -- Przeliczanie wartości po zmianie gramatury musi odbywać się w~czasie rzeczywistym (poniżej 100~ms), bez konieczności odświeżania strony.
+    \item \textbf{Prywatność i~Lokalność} -- Całość obliczeń odbywa się po stronie klienta (\emph{Client-Side}), co gwarantuje, że wrażliwe dane o~wadze czy wieku nie są przesyłane na zewnętrzny serwer.
+    \item \textbf{Intuicyjność (UX)} -- Interfejs musi być zaprojektowany tak, aby dodanie produktu wymagało minimalnej liczby kliknięć i~było zrozumiałe dla nowego użytkownika.
+    \item \textbf{Stabilność Obliczeń} -- System musi wykazywać odporność na błędy typu \texttt{NaN} (\emph{not a number}) przy wprowadzaniu błędnych danych do formularzy (np.~wpisanie tekstu zamiast wartości liczbowych).
+    \item \textbf{Dostępność} -- Wykorzystanie wysokiego kontrastu oraz czytelnej czcionki \emph{Poppins} w~celu zapewnienia komfortu użytkowania w~różnych warunkach oświetleniowych.
+\end{itemize}

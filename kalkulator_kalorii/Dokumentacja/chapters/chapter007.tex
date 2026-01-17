@@ -1,0 +1,33 @@
+\chapter{Testowanie i~walidacja jakości kodu}
+W~celu potwierdzenia, że strona internetowa spełnia wymagania funkcjonalne oraz niefunkcjonalne, przeprowadzono serię testów sprawdzających zgodność ze standardami W3C oraz wydajność silnika JavaScript.
+
+\section{Walidacja HTML (Zgodność ze standardami)}
+Kluczowym elementem weryfikacji jest zgodność z~normami \emph{World Wide Web Consortium} (W3C). Poprawna składnia gwarantuje, że kalkulator będzie działał identycznie na różnych przeglądarkach.
+
+\begin{itemize}
+    \item \textbf{Walidacja HTML5}: Kod źródłowy \texttt{index.html} został sprawdzony w~usłudze \emph{W3C Markup Validation Service}. Raport potwierdził czystość struktury dokumentu (Rys.~\ref{fig:html_check}).
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/html-check.jpg}
+    \caption{Wynik pomyślnej walidacji kodu HTML5 w~usłudze W3C.}
+    \label{fig:html_check}
+\end{figure}
+
+\newpage
+\section{Audyt wydajności i~dostępności (Google Lighthouse)}
+Przeprowadzono audyt narzędziem \emph{Google Lighthouse}, aby sprawdzić szybkość reakcji kalkulatora na interakcje użytkownika oraz stopień optymalizacji witryny.
+
+\subsection{Wyniki audytu (Desktop)}
+Uzyskano wysokie noty we wszystkich badanych kategoriach (Rys.~\ref{fig:lighthouse_result}). Na szczególną uwagę zasługuje maksymalny wynik w~kategorii wydajności, co wynika z~lekkiej struktury kodu pozbawionej zbędnych bibliotek zewnętrznych.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/lighthouse.jpg}
+    \caption{Raport Google Lighthouse przedstawiający kluczowe wskaźniki jakości witryny.}
+    \label{fig:lighthouse_result}
+\end{figure}
+
+\section{Testy funkcjonalne logiki JavaScript}
+Przeprowadzono testy "czarnej skrzynki", wprowadzając przykładowe dane do kalkulatora i~porównując wyniki z~obliczeniami manualnymi opartymi na wzorze Mifflina-St Jeora. System poprawnie obsłużył walidację danych (blokada wartości ujemnych) oraz dynamiczne przeliczanie gramatury posiłków, co potwierdziło niezawodność zaimplementowanych algorytmów.

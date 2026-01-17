@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twój Dziennik Diety</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="AwareFit-logo.png">
+</head>
+<body>
+  <div class="app-container">
+    <h1>Twój Dziennik Diety</h1>
+    
+    <div class="main-layout">
+      <div class="column">
+        <fieldset id="form-user-data">
+          <legend>Kalkulator kalorii</legend>
+          <div class="scroll-box">
+            <form id="calculator-form">
+              <label for="gender">Płeć:</label>
+              <select id="gender">
+                <option value="male">Mężczyzna</option>
+                <option value="female">Kobieta</option>
+              </select>
+
+              <label for="weight">Waga (kg):</label>
+              <input type="number" id="weight" step="0.1" min="30" max="300" required>
+
+              <label for="height">Wzrost (cm):</label>
+              <input type="number" id="height" step="0.1" min="100" max="250" required>
+
+              <label for="age">Wiek:</label>
+              <input type="number" id="age" min="1" max="120" required>
+
+              <label for="activity">Aktywność:</label>
+              <select id="activity">
+                <option value="1.2">Brak aktywności</option>
+                <option value="1.375">Lekka (1-2 treningi)</option>
+                <option value="1.55">Średnia (3-4 treningi)</option>
+                <option value="1.725">Wysoka (codziennie)</option>
+              </select>
+              
+              <label for="goal">Cel:</label>
+              <select id="goal">
+                <option value="-500">Redukcja (-500)</option>
+                <option value="0">Utrzymanie</option>
+                <option value="500">Masa (+500)</option>
+              </select>
+
+              <button type="submit">Oblicz zapotrzebowanie</button>
+            </form>
+          </div>
+        </fieldset>
+        
+        <fieldset id="results-panel" style="display: none">
+          <legend>Twoje zapotrzebowanie</legend>
+          <div style="text-align: center; margin: auto">
+            <p style="margin: 0; font-weight: bold; font-size: 1.2rem">
+              TDEE: <span id="res-calories">0</span> kcal
+            </p>
+            <p style="margin: 4px 0 0 0; font-size: 0.8rem; color: #aaa">
+              B: <span id="res-protein">0</span>g | 
+              T: <span id="res-fat">0</span>g | 
+              W: <span id="res-carbs">0</span>g
+            </p>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="column">
+        <fieldset id="form-add-food">
+          <legend>Dodaj Produkt</legend>
+          <div class="scroll-box">
+            <form id="food-form">
+              <label for="food-name">Nazwa produktu:</label>
+              <input type="text" id="food-name" placeholder="np. Banan" required>
+
+              <div class="food-row">
+                <div class="food-group">
+                  <label for="food-kcal">Kcal/100g:</label>
+                  <input type="number" id="food-kcal" step="0.1" min="0" required>
+                </div>
+                <div class="food-group">
+                  <label for="food-weight">Spożyte (g):</label>
+                  <input type="number" id="food-weight" step="0.1" min="1" required>
+                </div>
+              </div>
+
+              <div class="food-row">
+                <div class="food-group">
+                  <label for="food-p">B/100g:</label>
+                  <input type="number" id="food-p" step="0.1" min="0" required>
+                </div>
+                <div class="food-group">
+                  <label for="food-f">T/100g:</label>
+                  <input type="number" id="food-f" step="0.1" min="0" required>
+                </div>
+                <div class="food-group">
+                  <label for="food-c">W/100g:</label>
+                  <input type="number" id="food-c" step="0.1" min="0" required>
+                </div>
+              </div>
+
+              <button type="submit" id="add-food-btn">Dodaj do dziennika</button>
+            </form>
+          </div>
+        </fieldset>
+
+        <fieldset id="daily-summary">
+          <legend>Dzienne Spożycie</legend>
+          <div class="scroll-box">
+            <div class="progress-item">
+              <p>Kalorie: <span id="current-kcal">0.0</span> / <span id="target-kcal">0</span></p>
+              <progress id="bar-kcal" value="0" max="100"></progress>
+            </div>
+            <div class="progress-item">
+              <p>Białko: <span id="current-p">0.0</span> / <span id="target-p">0</span>g</p>
+              <progress id="bar-p" value="0" max="100"></progress>
+            </div>
+            <div class="progress-item">
+              <p>Tłuszcz: <span id="current-f">0.0</span> / <span id="target-f">0</span>g</p>
+              <progress id="bar-f" value="0" max="100"></progress>
+            </div>
+            <div class="progress-item">
+              <p>Węgle: <span id="current-c">0.0</span> / <span id="target-c">0</span>g</p>
+              <progress id="bar-c" value="0" max="100"></progress>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="column">
+        <fieldset id="food-list-panel" style="height: 100%">
+          <legend>Dzisiejsze produkty</legend>
+          <div class="scroll-box" id="food-list-container">
+            <p id="empty-list-msg" style="text-align: center; color: #666; font-size: 0.8rem; margin-top: 20px;">
+              Lista jest pusta
+            </p>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

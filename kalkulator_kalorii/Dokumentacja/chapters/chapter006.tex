@@ -1,0 +1,24 @@
+\chapter{Prezentacja warstwy użytkowej}
+
+W tym rozdziale przedstawiono interfejs graficzny strony internetowej oraz opisano sposób interakcji użytkownika z~systemem. Projekt został wykonany w taki sposób, aby maksymalnie uprościć proces monitorowania diety.
+
+\section{Interfejs graficzny i~układ strony}
+Główny ekran aplikacji został podzielony na trzy logiczne kolumny, co zapewnia przejrzystość i~pozwala na jednoczesny podgląd wszystkich kluczowych danych bez konieczności przewijania strony (system \emph{One-Page Layout}).
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/zrzut-ekranu.jpg}
+    \caption{Interfejs graficzny strony internetowej - Dziennika Diety.}
+    \label{fig:interfejs}
+\end{figure}
+
+\newpage
+\section{Proces obsługi aplikacji}
+Interakcja z~systemem została zaprojektowana w~formie liniowego procesu, który prowadzi użytkownika od konfiguracji po analizę wyników:
+
+\begin{itemize}
+    \item \textbf{Konfiguracja profilu (Lewa kolumna)} -- Użytkownik wprowadza swoje parametry (płeć, wagę, wzrost, wiek) oraz wybiera poziom aktywności i~cel dietetyczny. Po zatwierdzeniu danych przyciskiem \texttt{Oblicz zapotrzebowanie}, system generuje indywidualne cele makroskładnikowe.
+    \item \textbf{Zarządzanie spożyciem (Środkowa kolumna)} -- W~tym module użytkownik dodaje spożyte produkty. Formularz wymaga podania nazwy, gramatury oraz wartości odżywczych na 100~g. Dane są natychmiastowo przeliczane i~sumowane.
+    \item \textbf{Analiza postępów (Dół środkowej kolumny)} -- Dynamiczne paski postępu (\emph{progress bars}) informują w~czasie rzeczywistym, w~jakim stopniu zostały zrealizowane założone limity kalorii, białek, tłuszczów i~węglowodanów.
+    \item \textbf{Podgląd dziennika (Prawa kolumna)} -- Lista „Dzisiejsze produkty” prezentuje historię wpisów z~danego dnia. Każdy element zawiera szczegółowe informacje o~kaloryczności i~makroskładnikach konkretnej porcji.
+\end{itemize}

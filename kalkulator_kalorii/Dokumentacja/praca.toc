@@ -1,0 +1,42 @@
+\babel@toc {polish}{}\relax 
+\contentsline {chapter}{\numberline {1}Wprowadzenie}{7}{chapter.1}%
+\contentsline {chapter}{\numberline {2}Opis założeń projektu}{8}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Cele projektowe}{8}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Wykorzystane technologie}{8}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Grupa docelowa}{8}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Wymagania funkcjonalne}{8}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Wymagania niefunkcjonalne}{9}{section.2.5}%
+\contentsline {chapter}{\numberline {3}Opis struktury projektu}{10}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Wykorzystane technologie}{10}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Struktura plików i~katalogów}{10}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Kodowanie i~konwencje}{11}{subsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.1.1}Semantyka HTML}{11}{subsubsection.3.2.1.1}%
+\contentsline {subsubsection}{\numberline {3.2.1.2}Konwencje nazewnictwa}{11}{subsubsection.3.2.1.2}%
+\contentsline {chapter}{\numberline {4}Harmonogram realizacji projektu}{12}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Etapy realizacji}{12}{section.4.1}%
+\contentsline {section}{\numberline {4.2}System kontroli wersji i~repozytorium projektu}{12}{section.4.2}%
+\contentsline {chapter}{\numberline {5}Implementacja systemu}{13}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Struktura warstwy prezentacji (HTML)}{13}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Kompletna struktura modułu kalkulatora}{13}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Analiza struktury HTML}{14}{subsection.5.1.2}%
+\contentsline {section}{\numberline {5.2}Logika aplikacyjna w~języku JavaScript}{15}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Zarządzanie stanem i~aktualizacja interfejsu}{15}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Obsługa kalkulatora zapotrzebowania (TDEE)}{16}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Dynamiczne zarządzanie dziennikiem posiłków}{17}{subsection.5.2.3}%
+\contentsline {subsection}{\numberline {5.2.4}Mechanizmy kontroli i~stabilności aplikacji}{18}{subsection.5.2.4}%
+\contentsline {chapter}{\numberline {6}Prezentacja warstwy użytkowej}{19}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Interfejs graficzny i~układ strony}{19}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Proces obsługi aplikacji}{20}{section.6.2}%
+\contentsline {chapter}{\numberline {7}Testowanie i~walidacja jakości kodu}{21}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Walidacja HTML (Zgodność ze standardami)}{21}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Audyt wydajności i~dostępności (Google Lighthouse)}{22}{section.7.2}%
+\contentsline {subsection}{\numberline {7.2.1}Wyniki audytu (Desktop)}{22}{subsection.7.2.1}%
+\contentsline {section}{\numberline {7.3}Testy funkcjonalne logiki JavaScript}{22}{section.7.3}%
+\contentsline {chapter}{\numberline {8}Podsumowanie projektu}{23}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Kluczowe osiągnięcia}{23}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Wnioski i~kierunki rozwoju}{23}{section.8.2}%
+\contentsline {section}{\textbf {Bibliografia}}{24}{section.8.2}%
+\contentsline {section}{\textbf {Spis rysunków}}{25}{chapter*.4}%
+\contentsline {section}{\textbf {Spis tabel}}{26}{chapter*.4}%
+\contentsline {section}{\textbf {Spis listingów}}{27}{chapter*.4}%
+\contentsline {section}{\textbf {Oświadczenie studenta o samodzielności pracy}}{28}{chapter*.6}%

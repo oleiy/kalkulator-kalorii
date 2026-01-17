@@ -1,0 +1,255 @@
+\chapter{Implementacja systemu}
+
+W~niniejszym rozdziale szczegółowo opisano kluczowe elementy kodu źródłowego, które stanowią o~funkcjonalności aplikacji \emph{AwareFit}. Skupiono się na strukturze interfejsu użytkownika oraz logice przetwarzania danych w~języku JavaScript.
+
+\section{Struktura warstwy prezentacji (HTML)}
+Głównym elementem interfejsu jest moduł obliczeniowy. Zastosowano tutaj semantyczne podejście do budowy formularzy, co ułatwia zarządzanie danymi z~poziomu skryptów.
+
+\subsection{Kompletna struktura modułu kalkulatora}
+Poniższy listing przedstawia pełną implementację panelu wejściowego oraz sekcji wyników. Zastosowanie znaczników \texttt{fieldset} pozwoliło na logiczne odseparowanie modułu kalkulatora od pozostałych części aplikacji.
+
+\begin{lstlisting}[language=HTML, caption=Pełna struktura formularza kalkulatora oraz panelu wyników]
+<fieldset id="form-user-data">
+          <legend>Kalkulator kalorii</legend>
+          <div class="scroll-box">
+            <form id="calculator-form">
+              <label for="gender">Płeć:</label>
+              <select id="gender">
+                <option value="male">Mężczyzna</option>
+                <option value="female">Kobieta</option>
+              </select>
+
+              <label for="weight">Waga (kg):</label>
+              <input type="number" id="weight" step="0.1" min="30" max="300" required>
+
+              <label for="height">Wzrost (cm):</label>
+              <input type="number" id="height" step="0.1" min="100" max="250" required>
+
+              <label for="age">Wiek:</label>
+              <input type="number" id="age" min="1" max="120" required>
+
+              <label for="activity">Aktywność:</label>
+              <select id="activity">
+                <option value="1.2">Brak aktywności</option>
+                <option value="1.375">Lekka (1-2 treningi)</option>
+                <option value="1.55">Średnia (3-4 treningi)</option>
+                <option value="1.725">Wysoka (codziennie)</option>
+              </select>
+              
+              <label for="goal">Cel:</label>
+              <select id="goal">
+                <option value="-500">Redukcja (-500)</option>
+                <option value="0">Utrzymanie</option>
+                <option value="500">Masa (+500)</option>
+              </select>
+
+              <button type="submit">Oblicz zapotrzebowanie</button>
+            </form>
+          </div>
+        </fieldset>
+        
+        <fieldset id="results-panel" style="display: none">
+          <legend>Twoje zapotrzebowanie</legend>
+          <div style="text-align: center; margin: auto">
+            <p style="margin: 0; font-weight: bold; font-size: 1.2rem">
+              TDEE: <span id="res-calories">0</span> kcal
+            </p>
+            <p style="margin: 4px 0 0 0; font-size: 0.8rem; color: #aaa">
+              B: <span id="res-protein">0</span>g | 
+              T: <span id="res-fat">0</span>g | 
+              W: <span id="res-carbs">0</span>g
+            </p>
+          </div>
+        </fieldset>
+\end{lstlisting}
+
+\subsection{Analiza struktury HTML}
+W~powyższym kodzie warto zwrócić uwagę na kilka aspektów technicznych:
+\begin{itemize}
+    \item \textbf{Walidacja po stronie klienta} -- atrybuty takie jak \texttt{min}, \texttt{max} oraz \texttt{required} w~polach \texttt{input} zapewniają wstępną weryfikację poprawności danych przed uruchomieniem skryptów JavaScript.
+    \item \textbf{Identyfikacja elementów} -- każdy element \texttt{span} posiada unikalny identyfikator (\texttt{id}), co umożliwia bezpośrednią manipulację ich treścią (\emph{innerText}) przez funkcje JavaScript po wykonaniu obliczeń.
+    \item \textbf{Dostępność} -- precyzyjne powiązanie \texttt{label} z~odpowiednim polem za pomocą atrybutu \texttt{for} znacząco podnosi jakość UX (\emph{User Experience}).
+\end{itemize}
+Pozostałe elementy struktury HTML zostały stworzone na tych samych zasadach, co przedstawiony powyżej formularz.
+
+\newpage
+\section{Logika aplikacyjna w~języku JavaScript}
+Logika projektu została oparta na paradygmacie programowania sterowanego zdarzeniami. Całość obliczeń i~manipulacji strukturą odbywa się po stronie klienta.
+
+\subsection{Zarządzanie stanem i~aktualizacja interfejsu}
+Aplikacja przechowuje bieżące dane w~zmiennych globalnych, co pozwala na łatwy dostęp do sumarycznych wartości spożycia z~poziomu różnych funkcji. Kluczową rolę odgrywa funkcja \texttt{odswiezWidok()}.
+
+\begin{lstlisting}
+function odswiezWidok() {
+    // Kalorie
+    document.getElementById("current-kcal").innerText = current_kcal.toFixed(1);
+    const procentKcal = (current_kcal / targets_kcal) * 100;
+    document.getElementById("bar-kcal").value = procentKcal;
+
+    // Bialko
+    document.getElementById("current-p").innerText = current_p.toFixed(1);
+    const procentP = (current_p / targets_p) * 100;
+    document.getElementById("bar-p").value = procentP;
+
+    // Tluszcz
+    document.getElementById("current-f").innerText = current_f.toFixed(1);
+    const procentF = (current_f / targets_f) * 100;
+    document.getElementById("bar-f").value = procentF;
+
+    // Weglowodany
+    document.getElementById("current-c").innerText = current_c.toFixed(1);
+    const procentC = (current_c / targets_c) * 100;
+    document.getElementById("bar-c").value = procentC;
+}
+\end{lstlisting}
+
+\textbf{Działanie:} Funkcja ta odpowiada za synchronizację stanu logicznego aplikacji z~warstwą wizualną. Pobiera aktualne wartości spożycia, formatuje je do jednego miejsca po przecinku za pomocą metody \texttt{toFixed(1)} i~oblicza procentowe wypełnienie pasków \texttt{<progress>}.
+
+\newpage
+\subsection{Obsługa kalkulatora zapotrzebowania (TDEE)}
+Funkcja ta realizuje kluczowe obliczenia biometryczne niezbędne do ustalenia bazy dietetycznej użytkownika.
+
+\begin{lstlisting}
+const formKalkulator = document.getElementById("calculator-form");
+formKalkulator.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    // Pobieranie danych z inputów formularza
+    const waga = parseFloat(document.getElementById("weight").value);
+    const wzrost = parseFloat(document.getElementById("height").value);
+    const wiek = parseInt(document.getElementById("age").value);
+    const aktywnosc = parseFloat(document.getElementById("activity").value);
+    const cel = parseFloat(document.getElementById("goal").value);
+    const plec = document.getElementById("gender").value;
+
+    // Walidacja danych użytkownika
+    if (waga < 30 || wzrost < 100 || wiek < 1) {
+        alert("Wprowadź realistyczne dane! (Waga min. 30kg, Wzrost min. 100cm, wiek min. 1)");
+        return; 
+    }
+
+    // Obliczanie BMR wzorem Mifflina-St Jeora
+    let bmr = 0;
+    if (plec === "male") {
+        bmr = 10 * waga + 6.25 * wzrost - 5 * wiek + 5;
+    } else {
+        bmr = 10 * waga + 6.25 * wzrost - 5 * wiek - 161;
+    }
+
+    // Wyliczanie celów (makroskładniki)
+    targets_kcal = bmr * aktywnosc + cel;
+    targets_p = waga * 2;
+    targets_f = (targets_kcal * 0.25) / 9;
+    targets_c = (targets_kcal - (targets_p * 4) - (targets_f * 9)) / 4;
+
+    // Wpisywanie wyników do pól na stronie
+    document.getElementById("res-calories").innerText = Math.round(targets_kcal);
+    document.getElementById("target-kcal").innerText = Math.round(targets_kcal);
+    document.getElementById("res-protein").innerText = Math.round(targets_p);
+    document.getElementById("target-p").innerText = Math.round(targets_p);
+    document.getElementById("res-fat").innerText = Math.round(targets_f);
+    document.getElementById("target-f").innerText = Math.round(targets_f);
+    document.getElementById("res-carbs").innerText = Math.round(targets_c);
+    document.getElementById("target-c").innerText = Math.round(targets_c);
+
+    // Pokazanie panelu z wynikiem
+    document.getElementById("results-panel").style.display = "flex";
+    czyObliczono = true;
+    odswiezWidok();
+});
+\end{lstlisting}
+
+\newpage
+\textbf{Działanie:} Po wysłaniu formularza, skrypt pobiera dane antropometryczne. Wykorzystuje wzór \textbf{Mifflina-St Jeora} do obliczenia podstawowej przemiany materii (BMR). Następnie, uwzględniając współczynnik aktywności (\emph{Physical Activity Level}) oraz wybrany cel (deficyt lub nadwyżkę), wyznacza całkowite zapotrzebowanie (TDEE). Makroskładniki są liczone według standardu: 2g białka na kg masy ciała, 25\% energii z~tłuszczów, a~reszta z~węglowodanów.
+
+\subsection{Dynamiczne zarządzanie dziennikiem posiłków}
+Ostatni moduł odpowiada za interaktywne dodawanie produktów i~przeliczanie ich wartości „w~locie”.
+
+\begin{lstlisting}
+const formJedzenie = document.getElementById("food-form");
+formJedzenie.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    // Sprawdzenie czy użytkownik najpierw użył kalkulatora
+    if (czyObliczono === false) {
+        alert("Najpierw musisz obliczyć zapotrzebowanie\!");
+        return;
+    }
+
+    // Pobranie nazwy produktu
+    let nazwa = document.getElementById("food-name").value;
+    if (nazwa === "") {
+        nazwa = "Produkt";
+    }
+    
+    // Pobranie wartości numerycznych
+    const ileGram = parseFloat(document.getElementById("food-weight").value);
+    const kcal100 = parseFloat(document.getElementById("food-kcal").value);
+    const b100 = parseFloat(document.getElementById("food-p").value);
+    const t100 = parseFloat(document.getElementById("food-f").value);
+    const w100 = parseFloat(document.getElementById("food-c").value);
+
+    // WALIDACJA: Sprawdzamy czy nie ma liczb ujemnych i czy pola nie są puste (NaN)
+    if (isNaN(ileGram) || ileGram <= 0) {
+        alert("Waga produktu musi być większa od 0\!");
+        return;
+    }
+
+    if (kcal100 < 0 || b100 < 0 || t100 < 0 || w100 < 0) {
+        alert("Wartości odżywcze nie mogą być ujemne\!");
+        return;
+    }
+
+    if (isNaN(kcal100) || isNaN(b100) || isNaN(t100) || isNaN(w100)) {
+        alert("Wypełnij wszystkie pola liczbowe (Kcal, B, T, W)\!");
+        return;
+    }
+
+    // Obliczanie wartości dla wpisanej gramatury produktu
+    const przelicznik = ileGram / 100;
+    const kcal = kcal100 * przelicznik;
+    const b = b100 * przelicznik;
+    const t = t100 * przelicznik;
+    const w = w100 * przelicznik;
+
+    // Dodawanie do bieżącej sumy dziennej
+    current_kcal = current_kcal + kcal;
+    current_p = current_p + b;
+    current_f = current_f + t;
+    current_c = current_c + w;
+
+    // Pobranie kontenera listy i usunięcie komunikatu o pustej liście
+    const kontener = document.getElementById("food-list-container");
+    const msg = document.getElementById("empty-list-msg");
+    if (msg) {
+        msg.remove();
+    }
+
+    // Tworzenie HTML dla nowego elementu listy (metoda przez łączenie stringów)
+    const nowyElement = '<div class="food-item">' +
+        '<span class="food-item-name">' + nazwa + ' (' + ileGram + 'g)</span>' +
+        '<span class="food-item-macro">' +
+        Math.round(kcal) + ' kcal | B: ' + b.toFixed(1) + 'g T: ' + t.toFixed(1) + 'g W: ' + w.toFixed(1) + 'g' +
+        '</span>' +
+        '</div>';
+
+    // Dodanie na początek listy
+    kontener.innerHTML = nowyElement + kontener.innerHTML;
+
+    // Odświeżenie pasków i czyszczenie formularza
+    odswiezWidok();
+    formJedzenie.reset(); 
+});
+\end{lstlisting}
+
+\textbf{Działanie:} Funkcja najpierw weryfikuje, czy użytkownik ustalił wcześniej swoje cele (\texttt{czyObliczono}). Następnie wylicza \textbf{współczynnik proporcji} (masa porcji / 100g) i~mnoży przez niego wartości odżywcze produktu. Nowy element jest wstrzykiwany na początek listy za pomocą właściwości \texttt{innerHTML}, co pozwala na natychmiastowy podgląd zmian bez przeładowania strony.
+
+\subsection{Mechanizmy kontroli i~stabilności aplikacji}
+
+W~procesie implementacji szczególną uwagę poświęcono dwóm aspektom, które decydują o~płynności i~niezawodności działania narzędzia w~przeglądarce.
+
+\begin{itemize}
+    \item \textbf{Obsługa zdarzeń i~płynność (Event Listeners)} -- W~celu zapewnienia działania aplikacji w~formie \emph{Single Page Application} (SPA), we~wszystkich kluczowych formularzach (kalkulator metaboliczny oraz formularz posiłków) zastosowano metodę \texttt{e.preventDefault()}. Mechanizm ten blokuje domyślną akcję przeglądarki, jaką jest wysłanie danych na serwer i~odświeżenie strony. Dzięki temu stan zmiennych globalnych (aktualne spożycie kalorii) zostaje zachowany w~pamięci, a~użytkownik otrzymuje wyniki natychmiastowo, bez zbędnych przerw w~działaniu interfejsu.
+    
+    \item \textbf{Zarządzanie błędami i~walidacja danych (NaN)} -- Aby zapobiec błędom typu \texttt{NaN} (\emph{Not a Number}), które mogłyby wystąpić przy błędnym wprowadzeniu danych przez użytkownika (np. wpisanie tekstu w~pole liczbowe), w~skrypcie zaimplementowano sprawdzanie za pomocą funkcji \texttt{isNaN()}. System weryfikuje poprawność typu danych przed wykonaniem operacji matematycznych. W~przypadku wykrycia anomalii, aplikacja przerywa proces obliczeniowy i~wyświetla odpowiedni komunikat (\texttt{alert}), co chroni strukturę danych przed uszkodzeniem i~zapewnia stabilność systemu.
+\end{itemize}

@@ -1,0 +1,45 @@
+\chapter{Opis struktury projektu}
+
+\section{Wykorzystane technologie}
+Projekt dziennika diety został w całości zaimplementowany z wykorzystaniem technologii front-endowych. Wybór narzędzi był podyktowany koniecznością stworzenia lekkiej, wysoce wydajnej aplikacji działającej w czasie rzeczywistym.
+
+\begin{itemize}
+    \item \textbf{HTML5} - użyty jako główny język znaczników. Zastosowanie standardu HTML5 gwarantuje poprawną semantykę kodu, co ułatwia interpretację struktury formularzy przez przeglądarki oraz zapewnia dostępność cyfrową.
+    \item \textbf{JavaScript} - stanowi fundament logiki aplikacji. Język ten odpowiada za operacje matematyczne (algorytm \emph{Mifflina-St Jeora}), zarządzanie stanem dziennika posiłków oraz dynamiczną aktualizację intefejsu.
+    \item \textbf{CSS3} - wykorzystany w marginalnym stopniu w celu stworzenia podstawowego graficznego interfejsu użytkownika.
+\end{itemize}
+
+\section{Struktura plików i~katalogów}
+Struktura projektu została zaprojektowana w~sposób przejrzysty i~płaski, co jest typowe dla mniejszych aplikacji typu SPA (\emph{Single Page Application}). Pozwala to na szybkie zarządzanie kodem źródłowym:
+
+\medskip
+\textbf{Katalog Główny (/)}:
+\begin{itemize}
+    \item \texttt{index.html} - główny plik źródłowy definiujący strukturę interfejsu, formularze oraz kontenery na dane wynikowe.
+    \item \texttt{style.css} - arkusz stylów zawierający definicje wyglądu.
+    \item \texttt{script.js} - plik zawierający logikę biznesową, funkcje przeliczające kalorie i~makroskładniki oraz pozostałe funkcje, które aktualizują widok intferjsu użytkownika.
+    \item \texttt{AwareFit-logo.png} - logo znajdujące się w karcie strony.
+\end{itemize}
+
+\newpage
+\subsection{Kodowanie i~konwencje}
+
+\subsubsection{Semantyka HTML}
+W~projektowaniu interfejsu aplikacji położono duży nacisk na wykorzystanie semantycznych znaczników standardu HTML5. Takie podejście zapewnia lepszą strukturę dokumentu dla przeglądarek oraz technologii wspomagających (czytniki ekranowe).
+
+\begin{itemize}
+    \item \textbf{Grupowanie logiczne} -- użyto znaczników \texttt{<fieldset>} oraz \texttt{<legend>} do wydzielenia trzech głównych modułów aplikacji: kalkulatora kalorii, formularza dodawania produktów oraz dziennika spożycia. 
+    \item \textbf{Struktura formularzy} -- każde pole wprowadzania danych (\texttt{<input>}, \texttt{<select>}) posiada przypisaną etykietę \texttt{<label>} z~atrybutem \texttt{for}, co gwarantuje poprawną interakcję i~dostępność cyfrową.
+    \item \textbf{Logiczny podział strony} -- główny układ oparto na kontenerach typu \texttt{<div>} z~klasami strukturalnymi (np. \texttt{main-layout}, \texttt{column}), co pozwala na separację warstwy treści od warstwy prezentacji (CSS).
+    \item \textbf{Wizualizacja postępu} -- do prezentacji stopnia realizacji celów dietetycznych wykorzystano semantyczny znacznik \texttt{<progress>}, który natywnie obsługuje wartości procentowe.
+\end{itemize}
+
+\subsubsection{Konwencje nazewnictwa}
+W~celu utrzymania wysokiej czytelności kodu oraz ułatwienia procesu debugowania, w~całym projekcie (HTML, CSS, JavaScript) zastosowano spójne konwencje nazewnictwa:
+
+\begin{itemize}
+    \item \textbf{Kebab-case (HTML/CSS)} -- identyfikatory i~klasy w~kodzie HTML są zapisywane małymi literami z~użyciem myślnika jako separatora. Przykład: \texttt{calculator-form}, \texttt{food-list-container}, \texttt{daily-summary}.
+    \item \textbf{CamelCase (JavaScript)} -- zgodnie ze standardami języka JavaScript, nazwy funkcji i~niektórych zmiennych pomocniczych zapisywane są w~formacie garbatym (np. \texttt{odswiezWidok}, \texttt{czyObliczono}).
+    \item \textbf{Snake-case (Zmienne globalne)} -- w~celu odróżnienia zmiennych przechowujących dane o~celach i~aktualnym spożyciu, zastosowano notację z~podkreślnikiem: \texttt{targets\_kcal}, \texttt{current\_p}.
+    \item \textbf{Język nazewnictwa} -- nazwy identyfikatorów w~HTML (np. \texttt{res-calories}) są prowadzone w~języku angielskim, natomiast logika wewnętrzna (funkcje, zmienne) korzysta z~nazewnictwa polskiego, co pozwala na szybkie odróżnienie elementów interfejsu od logiki biznesowej.
+\end{itemize}
